@@ -303,7 +303,6 @@ def main():
     in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     in_path = None
-    out_path = None
     try:
         names = os.listdir(in_dir)
     except OSError:
@@ -311,8 +310,11 @@ def main():
     for name in names:
         if name.endswith(".in"):
             in_path = os.path.join(in_dir, name)
-            out_path = os.path.join(out_dir, name[:-3] + ".out")
             break
+    out_path = None
+    if in_path is not None:
+        out_name = os.path.basename(in_path)[:-3] + ".out"
+        out_path = os.path.join(out_dir, out_name)
     if in_path is not None:
         with open(in_path, "rb") as fh:
             data = fh.read()
